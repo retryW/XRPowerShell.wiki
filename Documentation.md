@@ -16,6 +16,7 @@ Below you will find a full list of implemented methods/functions, including thei
 ### Utility functions
 * Get-Fee
 * Ping-Server
+* Format-txJSON
 
 ### Account functions
 * Get-AccountChannels
@@ -30,4 +31,13 @@ Below you will find a full list of implemented methods/functions, including thei
 
 ### Ledger functions
 * Get-Ledger
-* 
+* Get-LedgerCurrent
+* Get-LedgerClosed
+* Get-LedgerData
+* Get-LedgerEntry (Not yet implemented)
+
+### Transaction functions
+* Submit-Transaction
+* Submit-MultiSigned
+* Get-Transaction
+* Send-CustomTx
