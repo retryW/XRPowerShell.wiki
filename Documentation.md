@@ -16,15 +16,15 @@ Below you will find a full list of implemented methods/functions, including thei
 * Ping-Server
 
 ### Account functions
-* Get-AccountChannels
-* Get-AccountCurrencies
-* Get-AccountInfo
-* Get-AccountLines
-* Get-AccountObjects
-* Get-AccountOffers
-* Get-AccountTx
-* Get-GatewayBalances
-* Get-NoRippleCheck
+* [Get-AccountChannels](get-accountchannels)
+* [Get-AccountCurrencies](get-accountcurrencies)
+* [Get-AccountInfo](get-accountinfo)
+* [Get-AccountLines](get-accountlines)
+* [Get-AccountObjects](get-accountobjects)
+* [Get-AccountOffers](get-accountoffers)
+* [Get-AccountTx](get-accounttx)
+* [Get-GatewayBalances](get-gatewaybalances)
+* [Get-NoRippleCheck](get-noripplecheck)
 
 ### Ledger functions
 * Get-Ledger
