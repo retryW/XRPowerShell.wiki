@@ -155,7 +155,7 @@ Get-AccountInfo "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE"
 * [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
 ```powershell
-Get-AccountInfo "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE"
+Get-AccountLines "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Peer "rK6g2UYc4GpQH8DYdPG7wywyQbxkJpQTTN" -Limit 15
 ```
 
 ***
