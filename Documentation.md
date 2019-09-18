@@ -1,4 +1,4 @@
-# Documentation
+
 Below you will find a full list of implemented methods/functions, including their function and any default values.
 
 **XRPowerShell** is made of a single PowerShell module (.psm1 file) containing multiple functions, as well as a few global variables, such as the webSocket id.
