@@ -44,11 +44,31 @@ Below you will find a full list of implemented methods/functions, including thei
 
 ## Functions
 
+### Connect-XRPL
+> The Connect-XRPL function creates a websocket connection to a public rippled server.
+
+* [_string_] **SocketURL** | The secure websocket address used to as the destination for the websocket connection. Note: this is a positional parameter and can be entered directly after the function call.
+
+```powershell
+Connect-XRPL "wss://s1.ripple.com:443"
+```
+
+***
+
+### Disconnect-XRPL
+> The Disconnect-XRPL function closes the active websocket connection to a public rippled server.
+
+```powershell
+Disconnect-XRPL
+```
+
+***
+
 ### Get-ServerInfo
 
 > The Get-ServerInfo command asks the server for a human-readable version of various information about the rippled server being queried.
 
-* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
 ```powershell
 Get-ServerInfo -ToString
@@ -60,7 +80,7 @@ Get-ServerInfo -ToString
 
 > The Get-ServerState command asks the server for various machine-readable information about the rippled server's current state. The response is almost the same as the server_info method, but uses units that are easier to process instead of easier to read. (For example, XRP values are given in integer drops instead of scientific notation or decimal values, and time is given in milliseconds instead of seconds.)
 
-* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
 ```powershell
 Get-ServerState -ToString
@@ -72,7 +92,7 @@ Get-ServerState -ToString
 
 > The Get-Fee command reports the current state of the open-ledger requirements for the transaction cost. This requires the FeeEscalation amendment to be enabled.
 
-* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
 ```powershell
 Get-Fee
@@ -84,7 +104,7 @@ Get-Fee
 
 > The Ping-Server command returns an acknowledgement, so that clients can test the connection status and latency.
 
-* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
 ```powershell
 Ping-Server
