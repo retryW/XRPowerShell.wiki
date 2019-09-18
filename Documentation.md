@@ -44,7 +44,7 @@ Below you will find a full list of implemented methods/functions, including thei
 
 ### Get-ServerInfo
 
-> The server_info command asks the server for a human-readable version of various information about the rippled server being queried.
+> The Get-ServerInfo command asks the server for a human-readable version of various information about the rippled server being queried.
 
 * _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
@@ -52,9 +52,11 @@ Below you will find a full list of implemented methods/functions, including thei
 Get-ServerInfo -ToString
 ```
 
+***
+
 ### Get-ServerState
 
-> The server_state command asks the server for various machine-readable information about the rippled server's current state. The response is almost the same as the server_info method, but uses units that are easier to process instead of easier to read. (For example, XRP values are given in integer drops instead of scientific notation or decimal values, and time is given in milliseconds instead of seconds.)
+> The Get-ServerState command asks the server for various machine-readable information about the rippled server's current state. The response is almost the same as the server_info method, but uses units that are easier to process instead of easier to read. (For example, XRP values are given in integer drops instead of scientific notation or decimal values, and time is given in milliseconds instead of seconds.)
 
 * _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
@@ -62,9 +64,11 @@ Get-ServerInfo -ToString
 Get-ServerState -ToString
 ```
 
+***
+
 ### Get-Fee
 
-> The fee command reports the current state of the open-ledger requirements for the transaction cost. This requires the FeeEscalation amendment to be enabled.
+> The Get-Fee command reports the current state of the open-ledger requirements for the transaction cost. This requires the FeeEscalation amendment to be enabled.
 
 * _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
@@ -72,9 +76,11 @@ Get-ServerState -ToString
 Get-Fee
 ```
 
+***
+
 ### Ping-Server
 
-> The ping command returns an acknowledgement, so that clients can test the connection status and latency.
+> The Ping-Server command returns an acknowledgement, so that clients can test the connection status and latency.
 
 * _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
@@ -82,18 +88,74 @@ Get-Fee
 Ping-Server
 ```
 
+***
+
 ### Get-AccountChannels
 
-> The account_channels method returns information about an account's Payment Channels. This includes only channels where the specified account is the channel's source, not the destination. (A channel's "source" and "owner" are the same.) All information retrieved is relative to a particular version of the ledger.
+> The Get-AccountChannels method returns information about an account's Payment Channels. This includes only channels where the specified account is the channel's source, not the destination. (A channel's "source" and "owner" are the same.) All information retrieved is relative to a particular version of the ledger.
 
-* _string_ **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
-* _string_ **Destination** | (optional) The unique identifier of an account, typically the account's Address. If provided, filter results to payment channels whose destination is this account.
-* _string_ **Hash** | (optional) A 20-byte hex string for the ledger version to use.
-* _string_ / _int_ **LedgerIndex | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
-* _Int32_ **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
-* _string_ **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
-* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+* [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
+* [_string_] **Destination** | (optional) The unique identifier of an account, typically the account's Address. If provided, filter results to payment channels whose destination is this account.
+* [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
+* [_string_] **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
 ```powershell
 Get-AccountChannels "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Limit 20 -ToString
 ```
+
+***
+
+### Get-AccountCurrencies
+
+> The Get-AccountCurrencies command retrieves a list of currencies that an account can send or receive, based on its trust lines. (This is not a thoroughly confirmed list, but it can be used to populate user interfaces.)
+
+* [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
+* [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_switch_] **Strict** | (optional) If true, only accept an address or public key for the account parameter. Defaults to false.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-AccountCurrencies "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Strict
+```
+
+***
+
+### Get-AccountInfo
+
+> The Get-AccountCurrencies command retrieves a list of currencies that an account can send or receive, based on its trust lines. (This is not a thoroughly confirmed list, but it can be used to populate user interfaces.)
+
+* [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
+* [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_switch_] **Queue** | (optional) If true, and the FeeEscalation amendment is enabled, also returns stats about queued transactions associated with this account. Can only be used when querying for the data from the current open ledger.
+* [_switch_] **SignerLists** | (optional) If true, and the MultiSign amendment is enabled, also returns any SignerList objects associated with this account.
+* [_switch_] **Strict** | (optional) If true, only accept an address or public key for the account parameter. Defaults to false.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-AccountInfo "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE"
+```
+
+***
+
+### Get-AccountLines
+
+> The Get-AccountLines method returns information about an account's trust lines, including balances in all non-XRP currencies and assets. All information retrieved is relative to a particular version of the ledger.
+
+* [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
+* [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] **Peer** | (optional) The Address of a second account. If provided, show only lines of trust connecting the two accounts.
+* [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
+* [_string_] **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-AccountInfo "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE"
+```
+
+***
