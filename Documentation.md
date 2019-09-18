@@ -42,6 +42,8 @@ Below you will find a full list of implemented methods/functions, including thei
 * [Send-CustomTx](#send-customtx)
 
 
+***
+
 ## Functions
 
 ### Connect-XRPL
