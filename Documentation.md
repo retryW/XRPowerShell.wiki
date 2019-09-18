@@ -12,11 +12,8 @@ Below you will find a full list of implemented methods/functions, including thei
 ### Server functions
 * Get-ServerInfo
 * Get-ServerState
-
-### Utility functions
 * Get-Fee
 * Ping-Server
-* Format-txJSON
 
 ### Account functions
 * Get-AccountChannels
@@ -41,3 +38,53 @@ Below you will find a full list of implemented methods/functions, including thei
 * Submit-MultiSigned
 * Get-Transaction
 * Send-CustomTx
+
+
+## Functions
+
+### Get-ServerInfo
+
+> The server_info command asks the server for a human-readable version of various information about the rippled server being queried.
+
+* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-ServerInfo -ToString
+```
+
+### Get-ServerState
+
+> The server_state command asks the server for various machine-readable information about the rippled server's current state. The response is almost the same as the server_info method, but uses units that are easier to process instead of easier to read. (For example, XRP values are given in integer drops instead of scientific notation or decimal values, and time is given in milliseconds instead of seconds.)
+
+* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-ServerState -ToString
+```
+
+### Get-Fee
+
+> The fee command reports the current state of the open-ledger requirements for the transaction cost. This requires the FeeEscalation amendment to be enabled.
+
+* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-Fee
+```
+
+### Ping-Server
+
+> The ping command returns an acknowledgement, so that clients can test the connection status and latency.
+
+* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Ping-Server
+```
+
+### Get-AccountChannels
+
+> The account_channels method returns information about an account's Payment Channels. This includes only channels where the specified account is the channel's source, not the destination. (A channel's "source" and "owner" are the same.) All information retrieved is relative to a particular version of the ledger.
+
+* _string_ **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source.
+* _string_ **Destination** | (optional) The unique identifier of an account, typically the account's Address. If provided, filter results to payment channels whose destination is this account.
