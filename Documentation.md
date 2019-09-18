@@ -86,5 +86,14 @@ Ping-Server
 
 > The account_channels method returns information about an account's Payment Channels. This includes only channels where the specified account is the channel's source, not the destination. (A channel's "source" and "owner" are the same.) All information retrieved is relative to a particular version of the ledger.
 
-* _string_ **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source.
+* _string_ **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
 * _string_ **Destination** | (optional) The unique identifier of an account, typically the account's Address. If provided, filter results to payment channels whose destination is this account.
+* _string_ **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* _string_ / _int_ **LedgerIndex | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* _Int32_ **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
+* _string_ **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
+* _switch_ **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-AccountChannels "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Limit 20 -ToString
+```
