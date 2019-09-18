@@ -191,7 +191,7 @@ Get-AccountLines "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Peer "rK6g2UYc4GpQH8DYdPG
 > The Get-AccountObjects command returns the raw ledger format for all objects owned by an account. For a higher-level view of an account's trust lines and balances, see the [Get-AccountLines](#get-accountlines) method instead.
 
 * [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
-* [_AccountObjectTypes] **Type** | (optional) If included, filter results to include only this type of ledger object. The valid types are: Check, DepositPreath, Escrow, Offer, PaymentChannel, SignerList, and State (trust line).
+* [_AccountObjectTypes_] **Type** | (optional) If included, filter results to include only this type of ledger object. The valid types are: Check, DepositPreath, Escrow, Offer, PaymentChannel, SignerList, and State (trust line).
 * [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
 * [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
 * [_string_] **Peer** | (optional) The Address of a second account. If provided, show only lines of trust connecting the two accounts.
