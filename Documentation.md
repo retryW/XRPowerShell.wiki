@@ -1,7 +1,9 @@
 
-Below you will find a full list of implemented methods/functions, including their function and any default values.
+Below you will find a full list of implemented methods/functions, including their purpose and any default values.
 
 **XRPowerShell** is made of a single PowerShell module (.psm1 file) containing multiple functions, as well as a few global variables, such as the webSocket id.
+
+***
 
 ## Function list
 
@@ -180,6 +182,25 @@ Get-AccountInfo "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE"
 
 ```powershell
 Get-AccountLines "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Peer "rK6g2UYc4GpQH8DYdPG7wywyQbxkJpQTTN" -Limit 15
+```
+
+***
+
+### Get-AccountObjects
+
+> The Get-AccountObjects command returns the raw ledger format for all objects owned by an account. For a higher-level view of an account's trust lines and balances, see the [Get-AccountLines](#get-accountlines) method instead.
+
+* [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
+* [_AccountObjectTypes] **Type** | (optional) If included, filter results to include only this type of ledger object. The valid types are: Check, DepositPreath, Escrow, Offer, PaymentChannel, SignerList, and State (trust line).
+* [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] **Peer** | (optional) The Address of a second account. If provided, show only lines of trust connecting the two accounts.
+* [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
+* [_string_] **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-AccountObjects "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Type Escrow
 ```
 
 ***
