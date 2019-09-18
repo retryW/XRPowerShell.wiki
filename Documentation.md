@@ -6,38 +6,40 @@ Below you will find a full list of implemented methods/functions, including thei
 ## Function list
 
 ### Connection functions
-* Connect-XRPL
-* Disconnect-XRPL
+* [Connect-XRPL](#connect-xrpl)
+* [Disconnect-XRPL](#disconnect-xrpl)
 
 ### Server functions
-* Get-ServerInfo
-* Get-ServerState
-* Get-Fee
-* Ping-Server
+* [Get-ServerInfo](#get-serverinfo)
+* [Get-ServerState](#get-serverstate)
+* [Get-Fee](#get-fee)
+* [Ping-Server](#ping-server)
 
 ### Account functions
-* [Get-AccountChannels](get-accountchannels)
-* [Get-AccountCurrencies](get-accountcurrencies)
-* [Get-AccountInfo](get-accountinfo)
-* [Get-AccountLines](get-accountlines)
-* [Get-AccountObjects](get-accountobjects)
-* [Get-AccountOffers](get-accountoffers)
-* [Get-AccountTx](get-accounttx)
-* [Get-GatewayBalances](get-gatewaybalances)
-* [Get-NoRippleCheck](get-noripplecheck)
+* [Get-AccountChannels](#get-accountchannels)
+* [Get-AccountCurrencies](#get-accountcurrencies)
+* [Get-AccountInfo](#get-accountinfo)
+* [Get-AccountLines](#get-accountlines)
+* [Get-AccountObjects](#get-accountobjects)
+* [Get-AccountOffers](#get-accountoffers)
+* [Get-AccountTx](#get-accounttx)
+* [Get-GatewayBalances](#get-gatewaybalances)
+* [Get-NoRippleCheck](#get-noripplecheck)
 
 ### Ledger functions
-* Get-Ledger
-* Get-LedgerCurrent
-* Get-LedgerClosed
-* Get-LedgerData
+* [Get-Ledger](#get-ledger)
+* [Get-LedgerCurrent](#get-ledgercurrent)
+* [Get-LedgerClosed](#get-ledgerclosed)
+* [Get-LedgerData](#get-ledgerdata)
 * Get-LedgerEntry (Not yet implemented)
 
 ### Transaction functions
-* Submit-Transaction
-* Submit-MultiSigned
-* Get-Transaction
-* Send-CustomTx
+* [Submit-Transaction](#submit-transaction)
+* [Submit-MultiSigned](#submit-multisigned)
+* [Get-Transaction](#get-transaction)
+
+### Utility functions
+* [Send-CustomTx](#send-customtx)
 
 
 ## Functions
