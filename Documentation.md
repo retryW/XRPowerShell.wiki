@@ -204,3 +204,40 @@ Get-AccountObjects "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Type Escrow
 ```
 
 ***
+
+### Get-AccountOffers
+
+> The Get-AccountOffers method retrieves a list of offers made by a given account that are outstanding as of a particular ledger version.
+
+* [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
+* [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-AccountOffers "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Limit 15
+```
+
+***
+
+### Get-AccountTx
+
+> The Get-AccountTx method retrieves a list of transactions that involved the specified account.
+
+* [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
+* [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
+* [_string_] **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
+* [_Int32_] **LedgerMax** | (optional) Use to specify the most recent ledger to include transactions from. A value of -1 instructs the server to use the most recent validated ledger version available.
+* [_Int32_] **LedgerMin** | (optional) Use to specify the earliest ledger to include transactions from. A value of -1 instructs the server to use the earliest validated ledger version available.
+* [_switch_] **Binary** | (optional) Defaults to false. If set to true, returns transactions as hex strings instead of JSON.
+* [_switch_] **Forward** | (optional) Defaults to false. If set to true, returns values indexed with the oldest ledger first. Otherwise, the results are indexed with the newest ledger first. (Each page of results may not be internally ordered, but the pages are overall ordered.)
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-AccountOffers "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Limit 15
+```
+
+***
