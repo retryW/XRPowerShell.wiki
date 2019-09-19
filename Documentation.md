@@ -123,7 +123,7 @@ Ping-Server
 * [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
 * [_string_] **Destination** | (optional) The unique identifier of an account, typically the account's Address. If provided, filter results to payment channels whose destination is this account.
 * [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
-* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] / [_Int32_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
 * [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
 * [_string_] **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
 * [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
@@ -140,7 +140,7 @@ Get-AccountChannels "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Limit 20 -ToString
 
 * [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
 * [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
-* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] / [_Int32_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
 * [_switch_] **Strict** | (optional) If true, only accept an address or public key for the account parameter. Defaults to false.
 * [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
@@ -156,7 +156,7 @@ Get-AccountCurrencies "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Strict
 
 * [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
 * [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
-* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] / [_Int32_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
 * [_switch_] **Queue** | (optional) If true, and the FeeEscalation amendment is enabled, also returns stats about queued transactions associated with this account. Can only be used when querying for the data from the current open ledger.
 * [_switch_] **SignerLists** | (optional) If true, and the MultiSign amendment is enabled, also returns any SignerList objects associated with this account.
 * [_switch_] **Strict** | (optional) If true, only accept an address or public key for the account parameter. Defaults to false.
@@ -174,7 +174,7 @@ Get-AccountInfo "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE"
 
 * [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
 * [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
-* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] / [_Int32_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
 * [_string_] **Peer** | (optional) The Address of a second account. If provided, show only lines of trust connecting the two accounts.
 * [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
 * [_string_] **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
@@ -193,7 +193,7 @@ Get-AccountLines "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Peer "rK6g2UYc4GpQH8DYdPG
 * [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
 * [_AccountObjectTypes_] **Type** | (optional) If included, filter results to include only this type of ledger object. The valid types are: Check, DepositPreath, Escrow, Offer, PaymentChannel, SignerList, and State (trust line).
 * [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
-* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] / [_Int32_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
 * [_string_] **Peer** | (optional) The Address of a second account. If provided, show only lines of trust connecting the two accounts.
 * [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
 * [_string_] **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
@@ -211,7 +211,7 @@ Get-AccountObjects "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Type Escrow
 
 * [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
 * [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
-* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] / [_Int32_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
 * [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
 * [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
 
@@ -227,7 +227,7 @@ Get-AccountOffers "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Limit 15
 
 * [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
 * [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
-* [_string_] / [_int_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] / [_Int32_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
 * [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
 * [_string_] **Marker** | (optional) Value from a previous paginated response. Resume retrieving data where that response left off.
 * [_Int32_] **LedgerMax** | (optional) Use to specify the most recent ledger to include transactions from. A value of -1 instructs the server to use the most recent validated ledger version available.
@@ -238,6 +238,23 @@ Get-AccountOffers "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Limit 15
 
 ```powershell
 Get-AccountTx "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -LedgerMin 47227450 -LedgerMax 47469994
+```
+
+***
+
+### Get-GatewayBalances
+
+> The Get-GatewayBalances command calculates the total balances issued by a given account, optionally excluding amounts held by operational addresses.
+
+* [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
+* [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* [_string_] / [_Int32_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_string_] / [_array_] **HotWallet** | (optional) An operational address to exclude from the balances issued, or an array of such addresses.
+* [_switch_] **Strict** | (optional) If true, only accept an address or public key for the account parameter. Defaults to false.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-GatewayBalances "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -LedgerIndex "validated" -HotWallet "rK6g2UYc4GpQH8DYdPG7wywyQbxkJpQTTN"
 ```
 
 ***
