@@ -394,3 +394,37 @@ $myMultiTx =
 }'
 Submit-MultiSigned -TxJSON $myMultiTx -ToString
 ```
+
+***
+
+### Get-Transaction
+
+> The Get-Transaction method retrieves information on a single transaction.
+
+* [_string_] **Transaction** | Transaction in JSON format with an array of Signers. To be successful, the weights of the signatures must be equal or higher than the quorum of the SignerList. This is a positional parameter and can be input directly after the function call in position 0.
+* [_switch_] **Binary** | (optional) If true, and transactions and expand are both also true, return transaction information in binary format (hexadecimal string) instead of JSON format.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-Transaction "E08D6E9754025BA2534A78707605E0601F03ACE063687A0CA1BDDACFCD1698C7" -ToString
+```
+
+***
+
+### Send-CustomTx
+
+> Submits any user defined command in JSON format to the websocket server. 
+
+* [_string_] **txJSON** | The user-defined command to submit, in JSON format. Technically this is a string in powershell.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+$txJSON =
+'{
+    "id": 1337,
+    "command": "account_lines",
+    "account": "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE",
+    "ledger": "current"
+}'
+Send-CustomTx $txJSON
+```
