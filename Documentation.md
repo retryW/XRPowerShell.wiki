@@ -258,3 +258,21 @@ Get-GatewayBalances "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -LedgerIndex "validated
 ```
 
 ***
+
+### Get-NoRippleCheck
+
+> The Get-NoRippleCheck command provides a quick way to check the status of the DefaultRipple field for an account and the NoRipple flag of its trust lines, compared with the recommended settings.
+
+* [_string_] **Address** | The unique identifier of an account, typically the account's Address. The request returns channels where this account is the channel's owner/source. This is a positional parameter.
+* [_string_] **Role** | Whether the address refers to a 'gateway' or 'user'. Recommendations depend on the role of the account. Issuers must have DefaultRipple enabled and must disable NoRipple on all trust lines. Users should have DefaultRipple disabled, and should enable NoRipple on all trust lines.
+* [_switch_] **Transactions** | (optional) If true, include an array of suggested transactions, as JSON objects, that you can sign and submit to fix the problems. Defaults to false.
+* [_Int32_] **Limit** | (optional) Limit the number of transactions to retrieve. The server is not required to honor this value. Must be within the inclusive range 10 to 400. Defaults to 10.
+* [_string_] **Hash** | (optional) A 20-byte hex string for the ledger version to use.
+* [_string_] / [_Int32_] **LedgerIndex** | (optional) The sequence number of the ledger to use, or a shortcut string to choose a ledger automatically.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-NoRippleCheck "rpbvDUFjb1RZYfMGoy8ki8itHNEXaeCALE" -Role "user"
+```
+
+***
