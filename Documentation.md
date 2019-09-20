@@ -39,6 +39,7 @@ Below you will find a full list of implemented methods/functions, including thei
 * [Get-Transaction](#get-transaction)
 * [Submit-Transaction](#submit-transaction)
 * [Submit-MultiSigned](#submit-multisigned)
+* Sign-Transaction (Not yet implemented; will be an offline function).
 
 ### Utility functions
 * [Send-CustomTx](#send-customtx)
