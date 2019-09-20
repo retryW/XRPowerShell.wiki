@@ -36,9 +36,9 @@ Below you will find a full list of implemented methods/functions, including thei
 * Get-LedgerEntry (Not yet implemented)
 
 ### Transaction functions
+* [Get-Transaction](#get-transaction)
 * [Submit-Transaction](#submit-transaction)
 * [Submit-MultiSigned](#submit-multisigned)
-* [Get-Transaction](#get-transaction)
 
 ### Utility functions
 * [Send-CustomTx](#send-customtx)
@@ -343,6 +343,20 @@ Get-LedgerData -Hash "B0A671FD11208EDBBE390A146C69F6D7DDFFFAF2589DBF6310BD5F795C
 
 ***
 
+### Get-Transaction
+
+> The Get-Transaction method retrieves information on a single transaction.
+
+* [_string_] **Transaction** | Transaction in JSON format with an array of Signers. To be successful, the weights of the signatures must be equal or higher than the quorum of the SignerList. This is a positional parameter and can be input directly after the function call in position 0.
+* [_switch_] **Binary** | (optional) If true, and transactions and expand are both also true, return transaction information in binary format (hexadecimal string) instead of JSON format.
+* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
+
+```powershell
+Get-Transaction "E08D6E9754025BA2534A78707605E0601F03ACE063687A0CA1BDDACFCD1698C7" -ToString
+```
+
+***
+
 ### Submit-Transaction
 
 > The Submit-Transaction method applies a transaction and sends it to the network to be confirmed and included in future ledgers. Takes a signed, serialized transaction as a binary blob, and submits it to the network as-is. Since signed transaction objects are immutable, no part of the transaction can be modified or automatically filled in after submission.
@@ -393,20 +407,6 @@ $myMultiTx =
         "hash": "BD636194C48FD7A100DE4C972336534C8E710FD008C0F3CF7BC5BF34DAF3C3E6"
 }'
 Submit-MultiSigned -TxJSON $myMultiTx -ToString
-```
-
-***
-
-### Get-Transaction
-
-> The Get-Transaction method retrieves information on a single transaction.
-
-* [_string_] **Transaction** | Transaction in JSON format with an array of Signers. To be successful, the weights of the signatures must be equal or higher than the quorum of the SignerList. This is a positional parameter and can be input directly after the function call in position 0.
-* [_switch_] **Binary** | (optional) If true, and transactions and expand are both also true, return transaction information in binary format (hexadecimal string) instead of JSON format.
-* [_switch_] **ToString** | (optional) Toggles whether to return readable JSON to the console instead of a PS object. Defaults to false.
-
-```powershell
-Get-Transaction "E08D6E9754025BA2534A78707605E0601F03ACE063687A0CA1BDDACFCD1698C7" -ToString
 ```
 
 ***
