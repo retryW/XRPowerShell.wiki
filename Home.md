@@ -4,6 +4,6 @@ Welcome to the **XRPowerShell** wiki!
 
 In this wiki you will find documentation on the implemented methods/functions, as well as troubleshooting tips or tutorials.
 
-* [Documentation](page_documentation)
+* [Documentation](Documentation)
 * Troubleshooting (not yet created)
 * Tutorials (not yet created)
